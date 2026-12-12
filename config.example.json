@@ -1,0 +1,61 @@
+{
+  "pollSeconds": 1,
+  "hideDownEngines": false,
+  "macmonPath": null,
+  "menuBar": {
+    "showGPU": true,
+    "showPower": true,
+    "showTokensPerSecond": true
+  },
+  "engines": [
+    {
+      "name": "Splash",
+      "url": "http://127.0.0.1:8010",
+      "type": "splash"
+    },
+    {
+      "name": "Ollama",
+      "url": "http://127.0.0.1:11434",
+      "type": "ollama"
+    },
+    {
+      "name": "llama.cpp",
+      "url": "http://127.0.0.1:8080",
+      "type": "llamacpp"
+    },
+    {
+      "name": "vLLM",
+      "url": "http://127.0.0.1:8000",
+      "type": "vllm",
+      "stats": [
+        { "label": "Requests OK", "metric": "vllm:request_success_total", "format": "number" }
+      ]
+    },
+    {
+      "name": "My server",
+      "url": "http://127.0.0.1:9000",
+      "type": "prometheus",
+      "metricsPath": "/metrics",
+      "healthPath": "/health",
+      "metrics": {
+        "decodeTokens": "myserver_generated_tokens_total",
+        "decodeTime": "myserver_decode_milliseconds_total",
+        "prefillTokens": "myserver_prompt_tokens_total",
+        "prefillTime": "myserver_prefill_milliseconds_total",
+        "timeUnit": "ms",
+        "decodeActive": "myserver_active_requests{phase=\"decode\"}",
+        "prefillActive": "myserver_active_requests{phase=\"prefill\"}",
+        "queued": "myserver_queue_depth"
+      },
+      "stats": [
+        { "label": "TTFT", "metric": "myserver_ttft_seconds", "format": "hist_ms", "warnAbove": 5 },
+        { "label": "Cache hit", "metric": "myserver_cache_hit_ratio", "format": "ratio_pct", "warnBelow": 0.5 },
+        { "label": "Errors", "metric": "myserver_errors_total", "format": "number", "warnAbove": 0 }
+      ],
+      "bars": [
+        { "label": "Memory", "used": "myserver_memory_used_bytes", "limit": "myserver_memory_limit_bytes", "format": "bytes", "warnAt": 0.9 },
+        { "label": "Slots", "used": "myserver_slots_busy", "limit": "myserver_slots_total", "format": "number", "warnAt": 0.9 }
+      ]
+    }
+  ]
+}
